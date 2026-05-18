@@ -1,0 +1,309 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖💚 귀여운 안드로이드 세상 💚🤖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+        /* 기본 스타일 */
+        body {
+            font-family: 'Jua', 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e0ffe0; /* 연한 안드로이드 그린 배경 */
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* 헤더 */
+        header {
+            background-color: #8bc34a; /* 안드로이드 그린 */
+            color: white;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        /* 메인 컨텐츠 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* 소개 섹션 */
+        .intro-section {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-section h2 {
+            color: #689f38; /* 진한 안드로이드 그린 */
+            font-size: 2em;
+            margin-bottom: 1rem;
+        }
+
+        .intro-section p {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 1.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 갤러리 섹션 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+            background-color: #f7fff7;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 안드로이드 카드 */
+        .android-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .android-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .android-card img {
+            width: 100%;
+            height: 250px; /* 일관된 카드 높이 */
+            object-fit: cover; /* 이미지가 영역을 꽉 채우도록 */
+            display: block;
+        }
+
+        .android-card-content {
+            padding: 1.2rem;
+        }
+
+        .android-card-content h3 {
+            margin-top: 0;
+            color: #689f38;
+            font-size: 1.5em;
+            margin-bottom: 0.5rem;
+        }
+
+        .android-card-content p {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        /* 버튼 스타일 */
+        .button {
+            display: inline-block;
+            background-color: #ff9800; /* 오렌지 액센트 */
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .button:hover {
+            background-color: #fb8c00;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #689f38; /* 진한 안드로이드 그린 */
+            color: white;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9em;
+            font-weight: 300;
+        }
+
+        /* 모바일 대응 (media queries) */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+                gap: 1.5rem;
+            }
+
+            .intro-section {
+                padding: 1.5rem;
+            }
+
+            .intro-section h2 {
+                font-size: 1.7em;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr; /* 작은 화면에서 단일 열 */
+                padding: 0.8rem;
+            }
+
+            .android-card {
+                margin: auto; /* 작은 화면에서 카드 중앙 정렬 */
+                max-width: 350px; /* 카드 최대 너비 제한 */
+            }
+
+            .android-card img {
+                height: 200px;
+            }
+
+            .android-card-content {
+                padding: 1rem;
+            }
+
+            footer {
+                padding: 1rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            .intro-section h2 {
+                font-size: 1.5em;
+            }
+            .button {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9em;
+            }
+            .intro-section p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖💚 귀여운 안드로이드 세상 💚🤖</h1>
+        <p>세상에서 가장 사랑스러운 안드로이드 친구들을 만나보세요!</p>
+    </header>
+
+    <main class="container">
+        <section class="intro-section">
+            <h2>안드로이드 친구들은 왜 이렇게 귀여울까요?</h2>
+            <p>
+                동글동글한 몸매, 반짝이는 눈, 그리고 늘 웃는 표정까지! 안드로이드는 우리 삶에 재미와 기쁨을 더해주는 작은 로봇 친구들입니다. 
+                이곳에서 다양한 개성을 가진 귀여운 안드로이드들을 만나보고, 그들의 매력에 푹 빠져보세요! 
+                각 안드로이드는 자신만의 특별한 이야기를 가지고 있답니다.
+            </p>
+            <a href="#gallery-section" class="button">귀요미들 구경하기</a>
+        </section>
+
+        <section class="gallery" id="gallery-section">
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/b2ff59/ffffff?text=안드로이드+초록이" alt="행복한 표정의 초록색 안드로이드">
+                <div class="android-card-content">
+                    <h3>초록이 🌿</h3>
+                    <p>언제나 웃음을 잃지 않는 명랑한 초록이! 사람들에게 행복을 전파하는 것이 특기예요. 따뜻한 햇살 아래서 낮잠 자는 것을 좋아한답니다.</p>
+                </div>
+            </div>
+
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/80dfff/ffffff?text=안드로이드+파랑이" alt="작은 배낭을 멘 파란색 안드로이드">
+                <div class="android-card-content">
+                    <h3>파랑이 💧</h3>
+                    <p>호기심 많고 모험을 즐기는 파랑이. 언제나 새로운 것을 탐험하고 배우는 것을 좋아해요. 작은 배낭 속에는 늘 간식과 지도가 들어있죠.</p>
+                </div>
+            </div>
+
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/ffc1e3/ffffff?text=안드로이드+핑키" alt="요리사 모자를 쓴 분홍색 안드로이드">
+                <div class="android-card-content">
+                    <h3>핑키 💖</h3>
+                    <p>달콤한 디저트를 만드는 것을 좋아하는 핑키! 사랑스러운 분홍색 몸에 요리사 모자를 쓰고 있어요. 핑키가 만든 쿠키는 정말 맛있어요!</p>
+                </div>
+            </div>
+
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/ffeb3b/ffffff?text=안드로이드+노랑이" alt="붓을 든 노란색 안드로이드">
+                <div class="android-card-content">
+                    <h3>노랑이 🌟</h3>
+                    <p>창의적이고 예술적인 감각을 가진 노랑이. 그림 그리기와 음악 연주를 좋아합니다. 노랑이의 작품은 언제나 사람들을 감동시키죠.</p>
+                </div>
+            </div>
+
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/c5cae9/ffffff?text=안드로이드+보라돌이" alt="안경을 쓴 보라색 안드로이드">
+                <div class="android-card-content">
+                    <h3>보라돌이 📚</h3>
+                    <p>조용하고 사려 깊은 보라돌이. 안경을 쓰고 책을 읽는 것을 즐겨요. 보라돌이는 세상의 모든 지식을 탐구하고 싶어 합니다.</p>
+                </div>
+            </div>
+
+            <div class="android-card">
+                <img src="https://via.placeholder.com/400x250/ff7043/ffffff?text=안드로이드+오렌지" alt="운동복을 입은 주황색 안드로이드">
+                <div class="android-card-content">
+                    <h3>오렌지 🏀</h3>
+                    <p>에너지가 넘치는 활동적인 오렌지. 달리기와 점프를 가장 좋아해요. 친구들과 함께 운동하는 것을 즐기는 건강한 안드로이드랍니다.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 VibeSites AI. 모든 귀여운 안드로이드 권리 보유.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('귀여운 안드로이드 세상에 오신 것을 환영합니다! 새로운 친구들을 만나보세요!');
+            // 여기에 더 다양한 인터랙션을 추가할 수 있습니다.
+            // 예: 카드 클릭 시 상세 정보 팝업, 갤러리 슬라이드 등.
+        });
+    </script>
+</body>
+</html>
+```
+
+<script>
+fetch("/ping",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+site:location.pathname
+})
+}).catch(()=>{})
+</script>
+
